@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zahwa — Cute Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- MOVING CLOUDS -->
+  <div class="cloud cloud--one"></div>
+  <div class="cloud cloud--two"></div>
+  <div class="cloud cloud--three"></div>
+
+  <!-- FALLING STARS CONTAINER -->
+  <div id="stars"></div>
+
+  <!-- SPARKLES -->
+  <div id="sparkles"></div>
+
+  <!-- TOP HERO -->
+  <header class="hero">
+    <div class="badge">♡ Zahwa ♡</div>
+
+    <h1 class="title reveal">HELLO</h1>
+    <p class="subtitle reveal">You can click music if you want <span>xixi</span></p>
+
+    <div class="profile-pic reveal">
+      <img src="img/zea.jpg" alt="Zahwa photo" />
+    </div>
+
+    <div class="controls">
+      <a href="#about" class="btn" id="startBtn">Music!</a>
+
+      <!-- Cat paw music button -->
+      <button id="musicBtn" class="music-btn" aria-label="Toggle music">
+        <!-- Cat paw SVG -->
+        <svg viewBox="0 0 24 24" class="paw" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 13.2c-1.9 0-5 .9-5 2.7V17c0 1.7 3.1 3.3 5 3.3s5-1.6 5-3.3v-0.9c0-1.8-3.1-2.7-5-2.7z" fill="currentColor"/>
+          <circle cx="7.2" cy="6.6" r="1.9" fill="currentColor"/>
+          <circle cx="11.9" cy="4.6" r="2.3" fill="currentColor"/>
+          <circle cx="16.6" cy="6.6" r="1.9" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- WAVE TRANSITION (decor) -->
+  <div class="wave"></div>
+
+  <!-- ABOUT -->
+  <main>
+    <section id="about" class="about reveal-section">
+      <h2 class="reveal">About Me</h2>
+      <p class="reveal">Hii!!! I'm Zahwa and I'm a frontend dev. I love cute design, calming blue palettes, and making simple delightful UI.</p>
+
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Skills</h3>
+          <p>HTML • CSS • JavaScript • Dart • Figma</p>
+        </article>
+        <article class="card reveal">
+          <h3>Project</h3>
+          <p>Personal portfolio, web apps, software  engineer</p>
+        </article>
+        <article class="card reveal">
+          <h3>Contact</h3>
+          <p>DM me or email: maybezhaaa@gmail.com</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden audio element -->
+  <audio id="music" loop preload="auto">
+    <source src="music/Blue Valentine - Blue Valentine.mp3" type="audio/mpeg" />
+    <!-- fallback text -->
+  </audio>
+
+  <!-- SCRIPT -->
+  <script>
+    // Elements
+    const music = document.getElementById('music');
+    const startBtn = document.getElementById('startBtn');
+    const musicBtn = document.getElementById('musicBtn');
+    const pawIcon = musicBtn.querySelector('.paw');
+
+    // Play music after user clicks LET'S GO
+    startBtn.addEventListener('click', (e) => {
+      // allow link navigation to #about after small delay to ensure play
+      e.preventDefault();
+      music.play().catch(()=>{/* autoplay blocked until user interacts - but we are inside click so should be OK */});
+      // add a little scroll to about
+      document.querySelector('#about').scrollIntoView({behavior: 'smooth'});
+    });
+
+    // Mute/unmute toggle
+    let isMuted = false;
+    musicBtn.addEventListener('click', () => {
+      if (!music.paused || music.currentTime > 0) {
+        // toggle mute
+        isMuted = !isMuted;
+        music.muted = isMuted;
+        musicBtn.classList.toggle('muted', isMuted);
+        // small bounce animation
+        musicBtn.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}], {duration: 250});
+      } else {
+        // if music not started yet, start play then unmute
+        music.play().then(()=> {
+          isMuted = false;
+          music.muted = false;
+          musicBtn.classList.remove('muted');
+        }).catch(()=> {
+          // play blocked — will try when user interacts again
+        });
+      }
+    });
+
+    // Create falling stars
+    const starsContainer = document.getElementById('stars');
+    function createStar() {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 6 + 3;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.opacity = Math.random() * 0.9 + 0.1;
+      star.style.animationDuration = (Math.random() * 6 + 4) + 's';
+      starsContainer.appendChild(star);
+      // remove after animation
+      setTimeout(()=> star.remove(), 10000);
+    }
+    // spawn stars periodically
+    setInterval(() => {
+      if (Math.random() > 0.6) createStar();
+    }, 400);
+
+    // Tiny sparkles randomly around profile area
+    const sparkles = document.getElementById('sparkles');
+    function makeSparkle() {
+      const s = document.createElement('div');
+      s.className = 'spark';
+      const px = (window.innerWidth * 0.5) + (Math.random() * 260 - 130);
+      const py = 260 + (Math.random() * 120 - 60);
+      s.style.left = px + 'px';
+      s.style.top = py + 'px';
+      s.style.opacity = Math.random();
+      sparkles.appendChild(s);
+      setTimeout(()=> s.remove(), 1800);
+    }
+    setInterval(() => {
+      if (Math.random() > 0.5) makeSparkle();
+    }, 300);
+
+    // Scroll reveal using IntersectionObserver
+    const reveals = document.querySelectorAll('.reveal, .reveal-section');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('inview');
+        }
+      });
+    }, {threshold: 0.15});
+    reveals.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

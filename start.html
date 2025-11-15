@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — Zahwa</title>
+  <link rel="stylesheet" href="start.css">
+</head>
+<body>
+
+    <div class="sparkle" style="top: 10%; left: 15%; animation-delay: .2s;"></div>
+    <div class="sparkle" style="top: 30%; left: 40%; animation-delay: 1s;"></div>
+    <div class="sparkle" style="top: 50%; left: 70%; animation-delay: .5s;"></div>
+    <div class="sparkle" style="top: 80%; left: 20%; animation-delay: .9s;"></div>
+    <div class="sparkle" style="top: 25%; left: 85%; animation-delay: 1.4s;"></div>
+
+
+  <div class="container">
+    <h1 class="title">WELCOME</h1>
+    <p class="subtitle">Click the button to enter</p>
+
+    <button id="goBtn" class="btn">LET'S GO!</button>
+  </div>
+
+  <!-- Audio -->
+  <audio id="introMusic" preload="auto">
+    <source src="music/funny meme sounds [QrZKMBHHUSg].mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const btn = document.getElementById('goBtn');
+    const music = document.getElementById('introMusic');
+
+    btn.addEventListener('click', () => {
+      // mulai musik
+      music.play().catch(()=>{});
+
+      // delay sedikit biar musik sempat mulai
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 600);
+    });
+  </script>
+
+</body>
+</html>
